@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "kingorangestaff",
+  "version": "1.0.0",
+  "name": "King Orange Staff",
+  "description": "Staff of the King Orange.",
+  "authors": ["VibeCoder"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.kingorange.staff.KingOrangeMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

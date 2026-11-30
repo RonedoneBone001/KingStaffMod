@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "kingorangestaff:item/king_orange_staff"
+  }
+}
