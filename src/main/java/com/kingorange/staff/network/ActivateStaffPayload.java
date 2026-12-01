@@ -1,4 +1,4 @@
-package com.kingorange.staff;
+package com.kingorange.staff.network;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

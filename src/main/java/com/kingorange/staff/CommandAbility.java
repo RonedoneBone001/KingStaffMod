@@ -1,13 +1,6 @@
 package com.kingorange.staff;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 
 public final class CommandAbility implements Ability {
     @Override public String id() { return "command"; }
@@ -15,7 +8,12 @@ public final class CommandAbility implements Ability {
     @Override public int cooldownTicks() { return 0; }
 
     @Override
-    public void activate(ServerPlayer player, ItemStack staff) {
-        ServerPlayNetworking.send(player, new OpenCommandScreenPayload(Component.translatable("message.kingorangestaff.command_hint").getString()));
+    public void activate(net.minecraft.server.level.ServerPlayer player, ItemStack staff) {
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(
+            player,
+            new com.kingorange.staff.network.OpenCommandScreenPayload(
+                net.minecraft.network.chat.Component.translatable("message.kingorangestaff.command_hint").getString()
+            )
+        );
     }
 }

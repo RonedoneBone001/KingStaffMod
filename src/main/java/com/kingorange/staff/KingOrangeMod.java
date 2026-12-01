@@ -8,6 +8,7 @@ public final class KingOrangeMod implements ModInitializer {
     @Override
     public void onInitialize() {
         ModItems.initialize();
+        CreativeTabRegistration.initialize();
         KingOrangeAbilities.registerAll();
         ScheduledActions.initialize();
         com.kingorange.staff.network.NetworkHandler.initializeServer();

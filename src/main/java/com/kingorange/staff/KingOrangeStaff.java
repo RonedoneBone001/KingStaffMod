@@ -1,13 +1,13 @@
 package com.kingorange.staff;
 
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricItem;
-import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
 
 public final class KingOrangeStaff extends Item {
     public KingOrangeStaff() {
-        super(new Properties().stacksTo(1).rarity(Rarity.EPIC));
+        super(new Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
     }
 
     @Override
