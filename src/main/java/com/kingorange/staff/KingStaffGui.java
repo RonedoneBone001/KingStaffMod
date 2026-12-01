@@ -39,7 +39,7 @@ public class KingStaffGui extends Screen {
 
     private void executeCommand(String command) {
         if (MinecraftClient.getInstance().player != null) {
-            MinecraftClient.getInstance().player.networkHandler.sendCommand(command);
+            MinecraftClient.getInstance().player.networkHandler.sendChatCommand(command);
         }
     }
 

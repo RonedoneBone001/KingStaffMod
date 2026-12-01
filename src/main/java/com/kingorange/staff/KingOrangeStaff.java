@@ -13,8 +13,8 @@ import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
@@ -29,21 +29,21 @@ public class KingOrangeStaff extends Item {
     }
 
     @Override
-    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+    public ActionResult use(World world, PlayerEntity user, Hand hand) {
         ItemStack staffStack = user.getStackInHand(hand);
         ItemStack offhandStack = user.getOffHandStack();
 
-        if (world.isClient) {
+        if (world.isClient()) {
             if (offhandStack.isOf(Items.COMMAND_BLOCK)) {
                 MinecraftClient.getInstance().execute(() -> {
                     MinecraftClient.getInstance().setScreen(new KingStaffGui());
                 });
-                return TypedActionResult.success(staffStack);
+                return ActionResult.SUCCESS;
             }
-            return TypedActionResult.pass(staffStack);
+            return ActionResult.PASS;
         }
 
-        user.getItemCooldownManager().set(this, 20);
+        user.getItemCooldownManager().set(staffStack, 20);
 
         Vec3d start = user.getEyePos();
         Vec3d direction = user.getRotationVec(1.0F);
@@ -53,7 +53,7 @@ public class KingOrangeStaff extends Item {
         Vec3d targetPos = hitResult.getType() == HitResult.Type.BLOCK ? hitResult.getPos() : end;
 
         applyAbility((ServerWorld) world, user, offhandStack, targetPos);
-        return TypedActionResult.success(staffStack);
+        return ActionResult.SUCCESS;
     }
 
     private void applyAbility(ServerWorld world, PlayerEntity user, ItemStack blockStack, Vec3d targetPos) {
@@ -63,9 +63,6 @@ public class KingOrangeStaff extends Item {
             user.heal(20.0f);
             user.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 300, 2));
             world.spawnParticles(ParticleTypes.HAPPY_VILLAGER, user.getX(), user.getY() + 1, user.getZ(), 30, 1, 1, 1, 0.1);
-        } 
-        else if (blockStack.isOf(Items.COMMAND_BLOCK)) {
-            // На сервере ничего не делаем, потому что GUI открывается на клиенте (выше)
         } 
         else if (blockStack.isOf(Items.DIAMOND_BLOCK)) {
             for (int x = -3; x <= 3; x++) {
@@ -99,19 +96,18 @@ public class KingOrangeStaff extends Item {
         } 
         else if (blockStack.isOf(Items.AMETHYST_BLOCK)) {
             world.getEntitiesByClass(LivingEntity.class, user.getBoundingBox().expand(10), e -> e != user).forEach(e -> {
-                Vec3d push = e.getPos().subtract(user.getPos()).normalize().multiply(2.0);
+                Vec3d push = new Vec3d(e.getX() - user.getX(), e.getY() - user.getY(), e.getZ() - user.getZ()).normalize().multiply(2.0);
                 e.setVelocity(push.x, 0.5, push.z);
-                e.velocityModified = true;
             });
             world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.PLAYERS, 2.0f, 0.5f);
         } 
         else if (blockStack.isOf(Items.REDSTONE_BLOCK)) {
             world.getEntitiesByClass(LivingEntity.class, user.getBoundingBox().expand(10), e -> e != user).forEach(e -> e.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 100, 4)));
-            world.spawnParticles(ParticleTypes.REDSTONE, user.getX(), user.getY() + 1, user.getZ(), 50, 3, 3, 3, 0.1);
+            world.spawnParticles(ParticleTypes.DUST, user.getX(), user.getY() + 1, user.getZ(), 50, 3, 3, 3, 0.1);
         } 
         else if (blockStack.isOf(Items.QUARTZ_BLOCK)) {
-            Vec3d teleportPos = user.getPos().add(user.getRotationVec(1.0F).multiply(10));
-            user.teleport(teleportPos.x, teleportPos.y, teleportPos.z);
+            Vec3d teleportPos = new Vec3d(user.getX(), user.getY(), user.getZ()).add(user.getRotationVec(1.0F).multiply(10));
+            user.requestTeleport(teleportPos.x, teleportPos.y, teleportPos.z);
             world.spawnParticles(ParticleTypes.PORTAL, teleportPos.x, teleportPos.y + 1, teleportPos.z, 50, 1, 1, 1, 0.5);
             world.playSound(null, teleportPos.x, teleportPos.y, teleportPos.z, SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 1.0f, 1.0f);
         }
