@@ -1,5 +1,5 @@
 package com.kingorange.staff;
 
-public final class KingOrangeStaffItem extends KingOrangeStaff {
-    public KingOrangeStaffItem() { super(); }
+public final class KingOrangeStaffItem {
+    private KingOrangeStaffItem() {}
 }

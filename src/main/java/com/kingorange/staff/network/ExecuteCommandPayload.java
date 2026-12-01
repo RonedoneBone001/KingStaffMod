@@ -1,4 +1,4 @@
-package com.kingorange.staff;
+package com.kingorange.staff.network;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -9,6 +9,12 @@ public record ExecuteCommandPayload(String command) implements CustomPacketPaylo
     public static final Identifier ID_LOCATION = Identifier.fromNamespaceAndPath("kingorangestaff", "execute_command");
     public static final Type<ExecuteCommandPayload> TYPE = new Type<>(ID_LOCATION);
     public static final StreamCodec<FriendlyByteBuf, ExecuteCommandPayload> CODEC = StreamCodec.of(
-        (buf, payload) -> buf.writeUtf(payload.command(), 32767), buf -> new ExecuteCommandPayload(buf.readUtf(32767)));
-    @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+        (buf, payload) -> buf.writeUtf(payload.command(), 32767),
+        buf -> new ExecuteCommandPayload(buf.readUtf(32767))
+    );
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
 }

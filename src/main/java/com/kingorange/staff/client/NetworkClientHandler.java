@@ -1,6 +1,5 @@
 package com.kingorange.staff.client;
 
-import com.kingorange.staff.network.ExecuteCommandPayload;
 import com.kingorange.staff.network.HudPayload;
 import com.kingorange.staff.network.OpenCommandScreenPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
