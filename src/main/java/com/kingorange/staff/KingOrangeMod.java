@@ -12,7 +12,6 @@ public final class KingOrangeMod implements ModInitializer {
         KingOrangeAbilities.registerAll();
         ScheduledActions.initialize();
         com.kingorange.staff.network.NetworkHandler.initializeServer();
-        com.kingorange.staff.event.StaffUseHandler.initialize();
         com.kingorange.staff.event.ServerEvents.initialize();
     }
 }
