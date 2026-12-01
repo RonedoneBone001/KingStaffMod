@@ -1,17 +1,18 @@
 package com.kingorange.staff;
 
-import net.minecraft.item.Item;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 
-public class ModItems {
-    public static final Item KING_ORANGE_STAFF = registerStaff();
+public final class ModItems {
+    public static final KingOrangeStaff KING_ORANGE_STAFF = Registry.register(
+        BuiltInRegistries.ITEM,
+        ResourceLocation.fromNamespaceAndPath("kingorangestaff", "king_orange_staff"),
+        new KingOrangeStaff()
+    );
 
-    private static Item registerStaff() {
-        return Registry.register(Registries.ITEM, Identifier.of(KingOrangeMod.MOD_ID, "king_orange_staff"),
-                new KingOrangeStaff(new Item.Settings().maxCount(1)));
-    }
+    private ModItems() {}
 
-    public static void register() {}
+    public static void initialize() {}
 }
