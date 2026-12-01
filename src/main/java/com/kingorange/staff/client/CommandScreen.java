@@ -17,8 +17,7 @@ public final class CommandScreen extends Screen {
         this.prompt = prompt;
     }
 
-    @Override
-    protected void init() {
+    @Override protected void init() {
         int centerX = width / 2;
         int centerY = height / 2;
         commandField = new EditBox(font, centerX - 150, centerY - 5, 300, 20, Component.literal("/"));
@@ -36,24 +35,11 @@ public final class CommandScreen extends Screen {
         onClose();
     }
 
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+    @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
         renderBackground(graphics, mouseX, mouseY, delta);
         graphics.drawCenteredString(font, prompt, width / 2, height / 2 - 35, 0xFFFFFFFF);
         super.render(graphics, mouseX, mouseY, delta);
     }
 
-    @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (keyCode == 257 || keyCode == 335) {
-            submit();
-            return true;
-        }
-        return super.keyPressed(keyCode, scanCode, modifiers);
-    }
-
-    @Override
-    public void onClose() {
-        minecraft.setScreen(null);
-    }
+    @Override public void onClose() { minecraft.setScreen(null); }
 }
