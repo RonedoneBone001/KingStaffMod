@@ -21,6 +21,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.RaycastContext;
 import net.minecraft.world.World;
+import net.minecraft.client.MinecraftClient;
 
 public class KingOrangeStaff extends Item {
     public KingOrangeStaff(Settings settings) {
@@ -32,7 +33,15 @@ public class KingOrangeStaff extends Item {
         ItemStack staffStack = user.getStackInHand(hand);
         ItemStack offhandStack = user.getOffHandStack();
 
-        if (world.isClient) return TypedActionResult.pass(staffStack);
+        if (world.isClient) {
+            if (offhandStack.isOf(Items.COMMAND_BLOCK)) {
+                MinecraftClient.getInstance().execute(() -> {
+                    MinecraftClient.getInstance().setScreen(new KingStaffGui());
+                });
+                return TypedActionResult.success(staffStack);
+            }
+            return TypedActionResult.pass(staffStack);
+        }
 
         user.getItemCooldownManager().set(this, 20);
 
@@ -54,12 +63,9 @@ public class KingOrangeStaff extends Item {
             user.heal(20.0f);
             user.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 300, 2));
             world.spawnParticles(ParticleTypes.HAPPY_VILLAGER, user.getX(), user.getY() + 1, user.getZ(), 30, 1, 1, 1, 0.1);
-            world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 1.5f);
         } 
         else if (blockStack.isOf(Items.COMMAND_BLOCK)) {
-            world.getEntitiesByClass(LivingEntity.class, user.getBoundingBox().expand(10), e -> e != user).forEach(LivingEntity::kill);
-            world.spawnParticles(ParticleTypes.SOUL_FIRE_FLAME, user.getX(), user.getY() + 1, user.getZ(), 50, 2, 2, 2, 0.5);
-            world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ENTITY_WARDEN_SONIC_BOOM, SoundCategory.PLAYERS, 2.0f, 0.5f);
+            // На сервере ничего не делаем, потому что GUI открывается на клиенте (выше)
         } 
         else if (blockStack.isOf(Items.DIAMOND_BLOCK)) {
             for (int x = -3; x <= 3; x++) {
