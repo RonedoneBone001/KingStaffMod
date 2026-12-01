@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "kingorangestaff",
-  "version": "${version}",
+  "version": "1.0.0",
   "name": "King Orange Staff",
   "description": "A staff that grants nine royal abilities.",
   "authors": ["RonedoneBone001"],
