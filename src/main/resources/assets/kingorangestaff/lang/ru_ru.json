@@ -1,0 +1,21 @@
+{
+  "item.kingorangestaff.king_orange_staff": "Посох Короля Апельсина",
+  "ability.kingorangestaff.emerald": "Изумрудное сердце",
+  "ability.kingorangestaff.command": "Командное ядро",
+  "ability.kingorangestaff.diamond": "Алмазный купол",
+  "ability.kingorangestaff.gold": "Королевская скорость",
+  "ability.kingorangestaff.tnt": "Королевская бомбардировка",
+  "ability.kingorangestaff.netherite": "Стена огня",
+  "ability.kingorangestaff.amethyst": "Звуковая волна",
+  "ability.kingorangestaff.redstone": "Редстоуновый импульс",
+  "ability.kingorangestaff.quartz": "Кварцевый прыжок",
+  "hud.kingorangestaff.active": "Активная способность: %s",
+  "hud.kingorangestaff.cooldown": "Перезарядка: %.1f с",
+  "hud.kingorangestaff.ready": "Готово",
+  "message.kingorangestaff.command_hint": "Введите команду Minecraft (без /):",
+  "message.kingorangestaff.command_success": "Команда успешно выполнена",
+  "message.kingorangestaff.command_failed": "Ошибка команды: %s",
+  "message.kingorangestaff.cooldown": "Способность восстанавливается: %.1f секунд",
+  "message.kingorangestaff.no_offhand": "Держите блок способности во второй руке",
+  "category.kingorangestaff": "Посох Короля Апельсина"
+}
