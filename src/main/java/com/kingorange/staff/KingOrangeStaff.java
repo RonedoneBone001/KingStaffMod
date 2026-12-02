@@ -1,5 +1,6 @@
 package com.kingorange.staff;
 
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.TntEntity;
@@ -9,6 +10,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.particle.DustParticleEffect;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -21,7 +23,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.RaycastContext;
 import net.minecraft.world.World;
-import net.minecraft.client.MinecraftClient;
 
 public class KingOrangeStaff extends Item {
     public KingOrangeStaff(Settings settings) {
@@ -63,7 +64,7 @@ public class KingOrangeStaff extends Item {
             user.heal(20.0f);
             user.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 300, 2));
             world.spawnParticles(ParticleTypes.HAPPY_VILLAGER, user.getX(), user.getY() + 1, user.getZ(), 30, 1, 1, 1, 0.1);
-        } 
+        }
         else if (blockStack.isOf(Items.DIAMOND_BLOCK)) {
             for (int x = -3; x <= 3; x++) {
                 for (int z = -3; z <= 3; z++) {
@@ -74,12 +75,12 @@ public class KingOrangeStaff extends Item {
                 }
             }
             world.spawnParticles(ParticleTypes.END_ROD, user.getX(), user.getY() + 1, user.getZ(), 100, 3, 3, 3, 0.1);
-        } 
+        }
         else if (blockStack.isOf(Items.GOLD_BLOCK)) {
             user.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 200, 4));
             world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, user.getX(), user.getY(), user.getZ(), 50, 1, 1, 1, 0.5);
             world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, SoundCategory.PLAYERS, 1.0f, 2.0f);
-        } 
+        }
         else if (blockStack.isOf(Items.TNT)) {
             for (int i = 0; i < 10; i++) {
                 TntEntity tnt = new TntEntity(EntityType.TNT, world);
@@ -88,23 +89,23 @@ public class KingOrangeStaff extends Item {
                 world.spawnEntity(tnt);
             }
             world.playSound(null, targetPos.x, targetPos.y, targetPos.z, SoundEvents.ENTITY_TNT_PRIMED, SoundCategory.PLAYERS, 2.0f, 0.8f);
-        } 
+        }
         else if (blockStack.isOf(Items.NETHERITE_BLOCK)) {
             world.getEntitiesByClass(LivingEntity.class, user.getBoundingBox().expand(5), e -> e != user).forEach(e -> e.setOnFireFor(10));
             world.spawnParticles(ParticleTypes.FLAME, targetPos.x, targetPos.y, targetPos.z, 100, 2, 2, 2, 0.2);
             world.playSound(null, targetPos.x, targetPos.y, targetPos.z, SoundEvents.ITEM_FIRECHARGE_USE, SoundCategory.PLAYERS, 2.0f, 0.5f);
-        } 
+        }
         else if (blockStack.isOf(Items.AMETHYST_BLOCK)) {
             world.getEntitiesByClass(LivingEntity.class, user.getBoundingBox().expand(10), e -> e != user).forEach(e -> {
                 Vec3d push = new Vec3d(e.getX() - user.getX(), e.getY() - user.getY(), e.getZ() - user.getZ()).normalize().multiply(2.0);
                 e.setVelocity(push.x, 0.5, push.z);
             });
             world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.PLAYERS, 2.0f, 0.5f);
-        } 
+        }
         else if (blockStack.isOf(Items.REDSTONE_BLOCK)) {
             world.getEntitiesByClass(LivingEntity.class, user.getBoundingBox().expand(10), e -> e != user).forEach(e -> e.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 100, 4)));
-            world.spawnParticles(ParticleTypes.DUST, user.getX(), user.getY() + 1, user.getZ(), 50, 3, 3, 3, 0.1);
-        } 
+            world.spawnParticles(new DustParticleEffect(0xFF0000, 1.0F), user.getX(), user.getY() + 1, user.getZ(), 50, 3, 3, 3, 0.1);
+        }
         else if (blockStack.isOf(Items.QUARTZ_BLOCK)) {
             Vec3d teleportPos = new Vec3d(user.getX(), user.getY(), user.getZ()).add(user.getRotationVec(1.0F).multiply(10));
             user.requestTeleport(teleportPos.x, teleportPos.y, teleportPos.z);
