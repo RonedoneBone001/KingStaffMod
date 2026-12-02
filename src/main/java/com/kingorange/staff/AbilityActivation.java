@@ -14,12 +14,6 @@ public final class AbilityActivation {
             return;
         }
         if (!ability.canActivate(player, staff)) return;
-        if (!CooldownManager.INSTANCE.tryActivate(player, ability)) {
-            double seconds = CooldownManager.INSTANCE.remainingTicks(player, ability) / 20.0D;
-            player.sendSystemMessage(Component.translatable("message.kingorangestaff.cooldown",
-                String.format(java.util.Locale.ROOT, "%.1f", seconds)));
-            return;
-        }
         try {
             ability.activate(player, staff);
         } catch (RuntimeException exception) {
