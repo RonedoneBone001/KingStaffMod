@@ -44,7 +44,7 @@ public class KingOrangeStaff extends Item {
             return TypedActionResult.pass(staffStack);
         }
 
-        if (user.getItemCooldownManager().isCoolingDown(staffStack)) {
+        if (user.getItemCooldownManager().isCoolingDown(staffStack.getItem())) {
             return TypedActionResult.pass(staffStack);
         }
         user.getItemCooldownManager().set(staffStack.getItem(), 20);
