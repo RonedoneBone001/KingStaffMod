@@ -51,7 +51,7 @@ public class KingOrangeStaff extends Item {
 
         Vec3d start = user.getEyePos();
         Vec3d direction = user.getRotationVec(1.0F);
-        Vec3d end = start.add(direction.multiply(50));
+        Vec3d end = start.add(direction.multiply(100));
         RaycastContext context = new RaycastContext(start, end, RaycastContext.ShapeType.OUTLINE,
                 RaycastContext.FluidHandling.NONE, user);
         BlockHitResult hitResult = world.raycast(context);
@@ -99,7 +99,7 @@ public class KingOrangeStaff extends Item {
                     SoundEvents.ENTITY_TNT_PRIMED, SoundCategory.PLAYERS, 2.0f, 0.8f);
         } else if (blockStack.isOf(Items.NETHERITE_BLOCK)) {
             world.getEntitiesByClass(LivingEntity.class,
-                    user.getBoundingBox().expand(5), entity -> entity != user)
+                    user.getBoundingBox().expand(20), entity -> entity != user)
                     .forEach(entity -> entity.setOnFireFor(10));
             world.spawnParticles(ParticleTypes.FLAME,
                     targetPos.x, targetPos.y, targetPos.z, 100, 2, 2, 2, 0.2);
@@ -107,7 +107,7 @@ public class KingOrangeStaff extends Item {
                     SoundEvents.ITEM_FIRECHARGE_USE, SoundCategory.PLAYERS, 2.0f, 0.5f);
         } else if (blockStack.isOf(Items.AMETHYST_BLOCK)) {
             world.getEntitiesByClass(LivingEntity.class,
-                    user.getBoundingBox().expand(10), entity -> entity != user).forEach(entity -> {
+                    user.getBoundingBox().expand(20), entity -> entity != user).forEach(entity -> {
                         Vec3d push = new Vec3d(entity.getX() - user.getX(),
                                 entity.getY() - user.getY(), entity.getZ() - user.getZ())
                                 .normalize().multiply(2.0);
@@ -117,7 +117,7 @@ public class KingOrangeStaff extends Item {
                     SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.PLAYERS, 2.0f, 0.5f);
         } else if (blockStack.isOf(Items.REDSTONE_BLOCK)) {
             world.getEntitiesByClass(LivingEntity.class,
-                    user.getBoundingBox().expand(10), entity -> entity != user)
+                    user.getBoundingBox().expand(20), entity -> entity != user)
                     .forEach(entity -> entity.addStatusEffect(
                             new StatusEffectInstance(StatusEffects.SLOWNESS, 100, 4)));
             world.spawnParticles(new DustParticleEffect(new Vector3f(1.0F, 0.0F, 0.0F), 1.0F),
