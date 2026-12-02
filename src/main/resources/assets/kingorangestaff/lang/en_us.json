@@ -18,6 +18,7 @@
   "message.kingorangestaff.cooldown": "Cooldowns are disabled",
   "message.kingorangestaff.no_offhand": "Hold an ability block in your offhand",
   "message.kingorangestaff.command_selected": "Selected command: %s",
+  "message.kingorangestaff.command_catalog_limited": "The command list is large; showing %s entries to keep the catalog responsive.",
   "screen.kingorangestaff.command_title": "King Orange Staff — command buffer",
   "screen.kingorangestaff.command_count": "Available commands: %s (alphabetical)",
   "screen.kingorangestaff.no_commands": "No commands are available to you",

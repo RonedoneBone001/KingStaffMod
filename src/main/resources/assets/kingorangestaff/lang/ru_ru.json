@@ -18,6 +18,7 @@
   "message.kingorangestaff.cooldown": "Перезарядка отключена",
   "message.kingorangestaff.no_offhand": "Держите блок способности во второй руке",
   "message.kingorangestaff.command_selected": "Выбрана команда: %s",
+  "message.kingorangestaff.command_catalog_limited": "Список команд большой; показано %s пунктов, чтобы интерфейс не зависал.",
   "screen.kingorangestaff.command_title": "Посох Короля Апельсина — буфер команд",
   "screen.kingorangestaff.command_count": "Доступно команд: %s (по алфавиту)",
   "screen.kingorangestaff.no_commands": "Нет доступных вам команд",

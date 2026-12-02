@@ -1,25 +1,29 @@
 package com.kingorange.staff.network;
 
-import com.kingorange.staff.Ability;
 import com.kingorange.staff.AbilityRegistry;
 import com.kingorange.staff.CommandAbility;
 import com.kingorange.staff.ModItems;
 import com.kingorange.staff.RaycastHelper;
 import com.kingorange.staff.StaffCombatActions;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.stream.Collectors;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;
 
 public final class NetworkHandler {
     private static final Map<UUID, String> SELECTED_COMMANDS = new ConcurrentHashMap<>();
+    // Keep catalog generation and its packet bounded, especially on low-memory/mobile clients.
+    private static final int MAX_COMMAND_CANDIDATES = 512;
+    private static final int MAX_CATALOG_CHARS = 30_000;
+
     private NetworkHandler() {}
 
     public static void initializeServer() {
@@ -39,13 +43,30 @@ public final class NetworkHandler {
 
     public static void openCommandCatalog(ServerPlayer player) {
         if (!isUsingCommandStaff(player)) return;
-        var source = player.createCommandSourceStack();
-        String commands = player.level().getServer().getCommands().getDispatcher().getRoot().getChildren().stream()
+
+        CommandSourceStack source = player.createCommandSourceStack();
+        List<String> names = player.level().getServer().getCommands().getDispatcher().getRoot().getChildren().stream()
+            .limit(MAX_COMMAND_CANDIDATES)
             .filter(node -> node.canUse(source))
             .map(node -> node.getName())
-            .sorted(String.CASE_INSENSITIVE_ORDER)
-            .collect(Collectors.joining("\n"));
-        ServerPlayNetworking.send(player, new CommandCatalogPayload(commands));
+            .distinct()
+            .sorted(Comparator.comparing(String::toLowerCase))
+            .toList();
+
+        StringBuilder catalog = new StringBuilder();
+        int included = 0;
+        for (String name : names) {
+            int extraLength = name.length() + (catalog.isEmpty() ? 0 : 1);
+            if (catalog.length() + extraLength > MAX_CATALOG_CHARS) break;
+            if (!catalog.isEmpty()) catalog.append('\n');
+            catalog.append(name);
+            included++;
+        }
+        ServerPlayNetworking.send(player, new CommandCatalogPayload(catalog.toString()));
+
+        if (names.size() > included || player.level().getServer().getCommands().getDispatcher().getRoot().getChildren().size() > MAX_COMMAND_CANDIDATES) {
+            player.sendSystemMessage(Component.translatable("message.kingorangestaff.command_catalog_limited", included));
+        }
     }
 
     private static boolean isUsingCommandStaff(ServerPlayer player) {
